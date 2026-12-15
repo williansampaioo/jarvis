@@ -30,6 +30,11 @@
     --texto2: #8FB8B2; --primaria: #2BA79B; --escura: #1E7F7A; --destaque: #F0EEE9;
     --erro: #FF6B6B; --vidro: rgba(8, 32, 31, 0.6); --vidro-forte: rgba(4, 16, 18, 0.94);
   }
+  body[data-paleta="trading"] {
+    --fundo: #020817; --superficie: #07152b; --linha: #123b67; --texto: #e9f7ff; --texto2: #8bb6d9;
+    --primaria: #23c8ff; --escura: #1265d8; --destaque: #34f4a7; --erro: #ff4d72;
+    --magenta: #ed5cff; --vidro: rgba(5, 21, 43, 0.76); --vidro-forte: rgba(2, 8, 23, 0.97);
+  }
   body {
     --col: 280px;
     --f-titulo: "Bahnschrift", "Segoe UI", sans-serif;
@@ -602,6 +607,138 @@
     position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
+
+  /* ---------- painel holografico de trading ---------- */
+  body[data-paleta="trading"] { background: #020817; }
+  body[data-paleta="trading"]::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .48;
+    background: linear-gradient(rgba(26, 125, 222, .06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 125, 222, .06) 1px, transparent 1px),
+      radial-gradient(circle at 50% 48%, rgba(5, 119, 232, .18), transparent 42%),
+      linear-gradient(115deg, transparent 35%, rgba(236, 83, 255, .12) 46%, transparent 56%);
+    background-size: 46px 46px, 46px 46px, 100% 100%, 100% 100%;
+  }
+  body[data-paleta="trading"]::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 3, 13, .72) 100%);
+  }
+  body[data-paleta="trading"] #cena { z-index: 3; }
+  body[data-paleta="trading"] #topo { height: 96px; padding: 0 28px; z-index: 8; border-bottom: 1px solid rgba(31, 144, 255, .35); background: linear-gradient(180deg, rgba(2, 11, 28, .96), rgba(2, 11, 28, .62)); }
+  body[data-paleta="trading"] #marca { font-size: 25px; letter-spacing: .18em; font-weight: 700; color: #e8f7ff; text-shadow: 0 0 16px rgba(47, 205, 255, .7); }
+  .brand-copy { display: grid; gap: 4px; }
+  .brand-subtitle { color: #84afd3; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .top-market, .top-clock, .top-connect { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border-left: 1px solid #194777; border-right: 1px solid rgba(22, 92, 157, .4); background: linear-gradient(135deg, rgba(15, 57, 108, .52), rgba(4, 18, 42, .42)); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 10px 50%); }
+  .top-market { margin-left: 24px; width: 220px; }
+  .market-mark { color: #21caff; font-size: 28px; font-weight: 800; font-style: italic; }
+  .top-market strong { display: block; color: #f0fbff; font-size: 16px; }
+  .top-market .positive { color: #31f2a5; font: 700 13px var(--f-dados); }
+  .top-clock { width: 190px; display: grid; gap: 1px; }
+  .clock-value { font: 700 27px var(--f-dados); color: #f6fbff; letter-spacing: .03em; }
+  .clock-date { color: #b3cee4; font: 12px var(--f-dados); }
+  .top-connect { width: 260px; justify-content: space-between; }
+  .connect-item { display: grid; gap: 3px; font-size: 12px; color: #b9d2e5; }
+  .connect-item strong { color: #34f4a7; font-size: 13px; }
+  .connect-dot { width: 10px; height: 10px; display: inline-block; border-radius: 50%; background: #28f3a2; box-shadow: 0 0 14px #28f3a2; }
+  body[data-paleta="trading"] #pilula { order: -1; padding: 0; border: 0; background: none; }
+  body[data-paleta="trading"] #pilula .ponto, body[data-paleta="trading"] #pilula-texto { display: none; }
+  body[data-paleta="trading"] #btn-trocar { width: 32px; padding: 0; border-color: transparent; overflow: hidden; }
+  body[data-paleta="trading"] #btn-trocar span { display: none; }
+  body[data-paleta="trading"] #btn-mudo { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 12; width: 72px; height: 72px; border: 2px solid #22c8ff; border-radius: 50%; color: #c9f7ff; background: radial-gradient(circle, rgba(22, 155, 255, .34), rgba(3, 20, 56, .95) 62%); box-shadow: 0 0 12px #148cff, 0 0 34px rgba(0, 190, 255, .55), inset 0 0 18px rgba(65, 218, 255, .55); }
+  body[data-paleta="trading"] #btn-mudo svg { width: 30px; height: 30px; }
+  body[data-paleta="trading"] #btn-mudo:hover { transform: translateX(-50%) scale(1.06); color: #fff; border-color: #fff; }
+  body[data-paleta="trading"] #btn-mudo[aria-pressed="true"] { border-color: #ff4d72; box-shadow: 0 0 18px #ff4d72; }
+  #demo-badge { position: fixed; top: 105px; left: 50%; transform: translateX(-50%); z-index: 7; padding: 5px 16px; border: 1px solid rgba(237, 92, 255, .7); border-radius: 999px; color: #ffc8ff; background: rgba(88, 16, 104, .38); box-shadow: 0 0 16px rgba(237, 92, 255, .24); font: 700 10px var(--f-dados); letter-spacing: .14em; }
+  #nav-lateral { position: fixed; top: 112px; bottom: 28px; left: 14px; z-index: 7; width: 66px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; border: 1px solid #155d9b; border-radius: 16px; background: linear-gradient(180deg, rgba(3, 28, 64, .88), rgba(2, 11, 28, .82)); box-shadow: 0 0 24px rgba(11, 128, 255, .14); }
+  .nav-item { width: 48px; height: 48px; display: grid; place-items: center; gap: 2px; padding: 3px; border: 1px solid transparent; border-radius: 10px; color: #83acd0; background: transparent; font-size: 8px; transition: .2s ease; }
+  .nav-item:hover, .nav-item.active { color: #effcff; border-color: #22c8ff; background: linear-gradient(145deg, rgba(25, 168, 255, .32), rgba(12, 72, 152, .25)); box-shadow: 0 0 14px rgba(34, 200, 255, .32); }
+  .nav-icon { font-size: 22px; line-height: 1; color: #56d9ff; text-shadow: 0 0 9px #1daaff; }
+  #hud-completo { z-index: 6; }
+  body[data-paleta="trading"] #hud-completo .coluna { top: 126px; bottom: 122px; width: 286px; gap: 12px; }
+  body[data-paleta="trading"] #col-esq { left: 96px; }
+  body[data-paleta="trading"] #col-dir { right: 22px; width: 310px; }
+  .trading-panel { position: relative; overflow: hidden; padding: 16px 18px; border: 1px solid #1b659f; border-radius: 14px; background: linear-gradient(145deg, rgba(6, 36, 76, .86), rgba(2, 12, 30, .82)); box-shadow: inset 0 0 24px rgba(13, 134, 255, .07), 0 0 16px rgba(0, 89, 180, .1); }
+  .trading-panel::before, .trading-panel::after { content: ""; position: absolute; width: 12px; height: 12px; border-color: #26c8ff; border-style: solid; opacity: .9; }
+  .trading-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .trading-panel::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+  .panel-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #d9f7ff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .panel-title .cyan { color: #36d9ff; }
+  .demo-copy { color: #6f9ec3; font: 9px var(--f-dados); letter-spacing: .1em; text-transform: uppercase; }
+  .quote-price { margin: 5px 0 2px; color: #f2fbff; font: 700 35px var(--f-dados); letter-spacing: -.04em; }
+  .quote-change, .profit { color: #31f2a5; font: 700 16px var(--f-dados); }
+  .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 14px; }
+  .quote-grid span { display: block; color: #76a5c8; font-size: 9px; text-transform: uppercase; }
+  .quote-grid strong { color: #d8efff; font: 12px var(--f-dados); }
+  .quote-chart { width: 100%; height: 72px; margin-top: 8px; overflow: visible; }
+  .trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(53, 131, 191, .24); color: #93b9d5; font-size: 12px; }
+  .trade-row strong { color: #e2f5ff; font: 12px var(--f-dados); }
+  .trade-row .long { color: #31f2a5; }
+  .stop { color: #ff5576; font: 12px var(--f-dados); }
+  .target { color: #2de8ae; font: 12px var(--f-dados); }
+  .sentiment { display: grid; place-items: center; min-height: 130px; }
+  .gauge { position: relative; width: 198px; height: 104px; overflow: hidden; }
+  .gauge::before { content: ""; position: absolute; inset: 4px 4px -94px; border-radius: 50%; background: conic-gradient(from 270deg, #ff3f57 0 27%, #ffc52e 27% 48%, #31ef9a 48% 72%, #16d8ff 72% 100%); }
+  .gauge::after { content: ""; position: absolute; inset: 23px 23px -72px; border-radius: 50%; background: #06152e; box-shadow: 0 0 18px rgba(11, 137, 255, .4) inset; }
+  .gauge-needle { position: absolute; left: 50%; bottom: 6px; width: 3px; height: 75px; transform-origin: 50% 100%; transform: translateX(-50%) rotate(34deg); background: #f1fbff; box-shadow: 0 0 10px #fff; z-index: 2; animation: needle 5s ease-in-out infinite alternate; }
+  .gauge-value { position: absolute; bottom: 9px; left: 0; right: 0; z-index: 3; text-align: center; color: #31f2a5; font: 700 23px var(--f-dados); }
+  .gauge-label { position: absolute; bottom: -12px; left: 0; right: 0; z-index: 3; text-align: center; color: #31f2a5; font-size: 12px; font-weight: 700; }
+  @keyframes needle { from { transform: translateX(-50%) rotate(28deg); } to { transform: translateX(-50%) rotate(42deg); } }
+  .news-list, .calendar-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .news-list li, .calendar-list li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(53, 131, 191, .24); color: #d5eafa; font-size: 11px; line-height: 1.25; }
+  .news-list li:last-child, .calendar-list li:last-child { border-bottom: 0; }
+  .news-icon { color: #35d6ff; font-size: 16px; text-align: center; }
+  .news-time { color: #7fa7c7; font: 10px var(--f-dados); white-space: nowrap; }
+  .calendar-list li { grid-template-columns: 42px 1fr auto; }
+  .calendar-time { color: #eaf6ff; font: 11px var(--f-dados); }
+  .event-level { padding: 3px 7px; border-radius: 999px; color: #07182e; background: #ffb52c; font-size: 9px; font-weight: 800; }
+  .event-level.high { color: #fff; background: #ff4d72; }
+  .event-level.low { background: #31f2a5; }
+  #trading-footer { position: fixed; left: 50%; bottom: 20px; z-index: 10; width: min(680px, calc(100% - 420px)); transform: translateX(-50%); display: grid; gap: 8px; }
+  .state-line { display: flex; justify-content: center; gap: 28px; padding: 8px 18px; border: 1px solid #165f9c; border-radius: 11px; background: rgba(3, 18, 42, .85); box-shadow: 0 0 18px rgba(12, 130, 255, .17); }
+  .state-chip { color: #668ead; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; transition: color .25s, text-shadow .25s; }
+  .state-chip::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+  .state-chip.active { color: #36e4ff; text-shadow: 0 0 10px currentColor; }
+  .state-chip[data-state="speaking"].active { color: #ee5bff; }
+  .state-chip[data-state="thinking"].active { color: #ffc52e; }
+  .state-chip[data-state="idle"].active { color: #31f2a5; }
+  #voice-caption { min-height: 24px; color: #b9d9ee; font: 12px var(--f-dados); text-align: center; }
+  #runtime-hud { display: none; }
+  body[data-paleta="trading"] #hud-completo { pointer-events: none; }
+  body[data-paleta="trading"] #hud-completo .trading-panel, body[data-paleta="trading"] #nav-lateral, body[data-paleta="trading"] #trading-footer { pointer-events: auto; }
+  @media (max-width: 1200px) {
+    .top-market { margin-left: 8px; width: 190px; }
+    .top-connect { width: 210px; }
+    body[data-paleta="trading"] #col-dir { width: 270px; }
+    body[data-paleta="trading"] #hud-completo .coluna { width: 250px; }
+    #trading-footer { width: min(560px, calc(100% - 380px)); }
+  }
+  @media (max-width: 920px) {
+    body[data-paleta="trading"] #topo { padding: 0 12px; }
+    .top-market, .top-clock { display: none; }
+    .top-connect { margin-left: auto; width: 180px; }
+    #nav-lateral { top: 104px; left: 8px; width: 54px; padding-inline: 4px; }
+    .nav-item { width: 42px; height: 42px; }
+    .nav-item span:last-child { display: none; }
+    body[data-paleta="trading"] #hud-completo .coluna { top: 116px; width: 220px; }
+    body[data-paleta="trading"] #col-esq { left: 70px; }
+    body[data-paleta="trading"] #col-dir { right: 10px; }
+    #trading-footer { width: calc(100% - 330px); }
+    .quote-price { font-size: 27px; }
+  }
+  @media (max-width: 700px) {
+    body[data-paleta="trading"] { overflow-y: auto; }
+    body[data-paleta="trading"] #topo { position: sticky; height: 70px; }
+    #demo-badge { top: 76px; font-size: 8px; }
+    #nav-lateral { position: sticky; top: 78px; float: left; height: auto; width: calc(100% - 16px); margin: 8px; flex-direction: row; overflow-x: auto; }
+    .nav-item { flex: 0 0 44px; }
+    body[data-paleta="trading"] #hud-completo .coluna, body[data-paleta="trading"] #col-esq, body[data-paleta="trading"] #col-dir { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: auto; margin: 12px 14px; }
+    body[data-paleta="trading"] #hud-completo { position: relative; inset: auto; padding-top: 56px; }
+    body[data-paleta="trading"] #cena { position: fixed; height: 48vh; top: 70px; opacity: .75; }
+    #trading-footer { position: sticky; left: auto; bottom: 0; width: auto; margin: 18px 14px 110px; transform: none; }
+    #runtime-hud { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
 </style>
 
 <script>
@@ -640,8 +777,16 @@
 <canvas id="cena" aria-hidden="true"></canvas>
 
 <header id="topo">
-  <span id="marca">J A R V I S</span>
+  <div class="brand-copy">
+    <span id="marca">JARVIS</span>
+    <span class="brand-subtitle">Seu Copiloto de Trading</span>
+  </div>
   <span class="separador" aria-hidden="true"></span>
+  <div class="top-market" aria-label="Cotação demonstrativa fictícia">
+    <span class="market-mark">N</span><span><strong>NASDAQ / NQ</strong><span class="positive">▲ 27.160,75 &nbsp; +4,50 (+0,02%)</span></span>
+  </div>
+  <div class="top-clock"><span id="market-clock" class="clock-value">17:00:24</span><span id="market-date" class="clock-date">Seg, 15 Dez 2026 · New York</span></div>
+  <div class="top-connect"><span class="connect-item"><span><i class="connect-dot"></i> <strong>Conectado</strong></span><span>NinjaTrader 8 · IA</span></span><span class="connect-item"><strong>IA Ativa</strong><span>GPT-6</span></span></div>
   <span id="nome-visual" class="rotulo"></span>
   <span class="espaco"></span>
   <span id="pilula" role="status" aria-live="polite">
@@ -691,64 +836,69 @@
 
 <!-- HUD completo (hud: true) -->
 <div id="hud-completo" class="camada" hidden>
+  <nav id="nav-lateral" aria-label="Navegação do Jarvis">
+    <button class="nav-item active" type="button" data-nav="Início"><span class="nav-icon">⌂</span><span>Início</span></button>
+    <button class="nav-item" type="button" data-nav="Cérebro"><span class="nav-icon">◈</span><span>Cérebro</span></button>
+    <button class="nav-item" type="button" data-nav="Integrações"><span class="nav-icon">✣</span><span>Integrações</span></button>
+    <button class="nav-item" type="button" data-nav="Visão"><span class="nav-icon">◉</span><span>Visão</span></button>
+    <button class="nav-item" type="button" data-nav="Monitor"><span class="nav-icon">▥</span><span>Monitor</span></button>
+    <button class="nav-item" type="button" data-nav="Risco"><span class="nav-icon">◇</span><span>Risco</span></button>
+    <button class="nav-item" type="button" data-nav="Diário"><span class="nav-icon">▦</span><span>Diário</span></button>
+    <button class="nav-item" type="button" data-nav="Configurações"><span class="nav-icon">＋</span><span>Config.</span></button>
+  </nav>
+
   <aside id="col-esq" class="coluna">
-    <section id="painel-conversa" class="painel" aria-label="Conversa">
-      <div class="rotulo"><span>Conversa</span></div>
-      <ul id="lista-conversa"></ul>
+    <section class="trading-panel" aria-label="Cotação demonstrativa fictícia">
+      <div class="panel-title"><span class="cyan">N</span><span>NASDAQ (NQ)</span><span class="demo-copy">fictício</span></div>
+      <div class="quote-price">27.160,75</div>
+      <div class="quote-change">▲ +4,50 (+0,02%)</div>
+      <svg class="quote-chart" viewBox="0 0 260 72" role="img" aria-label="Gráfico demonstrativo fictício">
+        <defs><linearGradient id="quote-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1acbff" stop-opacity=".35"/><stop offset="1" stop-color="#1acbff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 61 L17 56 L29 60 L43 45 L54 50 L66 39 L78 43 L91 29 L101 37 L113 24 L127 33 L139 20 L151 29 L165 12 L178 20 L191 8 L203 19 L217 11 L229 16 L244 4 L260 9 L260 72 L0 72Z" fill="url(#quote-fill)"/>
+        <path d="M0 61 L17 56 L29 60 L43 45 L54 50 L66 39 L78 43 L91 29 L101 37 L113 24 L127 33 L139 20 L151 29 L165 12 L178 20 L191 8 L203 19 L217 11 L229 16 L244 4 L260 9" fill="none" stroke="#2bcfff" stroke-width="2"/>
+      </svg>
+      <div class="quote-grid"><div><span>Máxima</span><strong>27.190,00</strong></div><div><span>Mínima</span><strong>27.110,25</strong></div><div><span>Abertura</span><strong>27.156,25</strong></div></div>
     </section>
-    <section class="painel" aria-label="Entrada de voz">
-      <div class="rotulo"><span>Entrada de voz</span><span id="entrada-estado">—</span></div>
-      <canvas id="cv-entrada" aria-hidden="true"></canvas>
-      <canvas id="cv-nivel-hist" aria-hidden="true"></canvas>
-      <div class="rodinha"><span>últimos 20 s</span><span>pico <b id="entrada-pico">—</b></span></div>
-    </section>
-    <section class="painel" aria-label="Latência">
-      <div class="rotulo"><span>Latência</span><span id="lat-qtd">—</span></div>
-      <div id="lat-valor">—</div>
-      <div class="rodinha">
-        <span>mín <b id="lat-min">—</b></span><span>méd <b id="lat-med">—</b></span><span>máx <b id="lat-max">—</b></span>
-      </div>
-      <canvas id="cv-latencia" aria-hidden="true"></canvas>
+    <section class="trading-panel" aria-label="Operação demonstrativa fictícia">
+      <div class="panel-title"><span>Sua Operação</span><span class="demo-copy">simulado</span></div>
+      <div class="trade-row"><span>Posição Atual</span><strong class="long">LONG&nbsp; 2</strong></div>
+      <div class="trade-row"><span>Preço Médio</span><strong>27.148,50</strong></div>
+      <div class="trade-row"><span>Preço Atual</span><strong>27.160,75</strong></div>
+      <div class="trade-row"><span>P&amp;L</span><strong class="profit">+$400,00 (+0,74%)</strong></div>
+      <div class="trade-row"><span class="stop">Escudo 27.120,00</span><strong class="target">Alvo 27.180,00</strong></div>
     </section>
   </aside>
+
   <aside id="col-dir" class="coluna">
-    <section class="painel" aria-label="Sessão">
-      <div class="rotulo"><span>Sessão</span></div>
-      <div id="grade-sessao">
-        <div class="cel"><div class="rotulo">Ligado</div><div class="valor" id="ses-ligado">—</div><div class="sub" id="ses-desde">—</div></div>
-        <div class="cel"><div class="rotulo">Agora</div><div class="valor" id="ses-hora">—</div><div class="sub" id="ses-data">—</div></div>
-        <div class="cel"><div class="rotulo">Falas</div><div class="valor" id="ses-falas">—</div><div class="sub">você · jarvis</div></div>
-        <div class="cel"><div class="rotulo">Ações</div><div class="valor" id="ses-acoes">—</div><div class="sub">ok · falhas</div></div>
-      </div>
+    <section class="trading-panel sentiment" aria-label="Sentimento do mercado demonstrativo">
+      <div class="panel-title"><span>◌ &nbsp; Sentimento do Mercado</span><span class="demo-copy">fictício</span></div>
+      <div class="gauge"><span class="gauge-needle"></span><span class="gauge-value">72%</span><span class="gauge-label">Comprador</span></div>
     </section>
-    <section class="painel" aria-label="Camadas">
-      <div class="rotulo"><span>Camadas</span></div>
-      <ul id="lista-camadas">
-        <li data-camada="ouvido"><span class="ponto"></span><span class="nome">Ouvido</span><span class="sub">—</span></li>
-        <li data-camada="cerebro"><span class="ponto"></span><span class="nome">Cérebro</span><span class="sub">—</span></li>
-        <li data-camada="acao"><span class="ponto"></span><span class="nome">Ação</span><span class="sub">—</span></li>
-        <li data-camada="voz"><span class="ponto"></span><span class="nome">Voz</span><span class="sub">—</span></li>
-      </ul>
+    <section class="trading-panel" aria-label="Últimas notícias demonstrativas">
+      <div class="panel-title"><span>▣ &nbsp; Últimas Notícias</span><span class="cyan">Ver +</span></div>
+      <ul class="news-list"><li><span class="news-icon">▤</span><span>Fed mantém juros e sinaliza cautela para 2027</span><span class="news-time">Há 12 min</span></li><li><span class="news-icon">▥</span><span>Nasdaq fecha em alta com forte apetite por tecnologia</span><span class="news-time">Há 28 min</span></li><li><span class="news-icon">◐</span><span>Apple impulsiona Nasdaq após novos anúncios</span><span class="news-time">Há 1 h</span></li></ul>
     </section>
-    <section id="painel-ferramentas" class="painel" aria-label="Ferramentas">
-      <div class="rotulo"><span>Ferramentas</span><span id="ferr-qtd">—</span></div>
-      <ul id="lista-ferramentas"></ul>
-    </section>
-    <section id="painel-tempo" class="painel" aria-label="Tempo em cada estado">
-      <div class="rotulo"><span>Tempo em cada estado</span></div>
-      <div id="barra-estados"></div>
-      <ul id="legenda-estados"></ul>
-    </section>
-    <section id="painel-atividade" class="painel" aria-label="Atividade">
-      <div class="rotulo"><span>Atividade</span></div>
-      <ul id="lista-atividade"></ul>
+    <section class="trading-panel" aria-label="Calendário econômico demonstrativo">
+      <div class="panel-title"><span>▦ &nbsp; Calendário Econômico</span><span class="cyan">Ver +</span></div>
+      <ul class="calendar-list"><li><span class="calendar-time">16:30</span><span>Core PCE (Mensal)</span><span class="event-level high">Alto</span></li><li><span class="calendar-time">16:30</span><span>Core PCE (Anual)</span><span class="event-level high">Alto</span></li><li><span class="calendar-time">22:45</span><span>PMI de Chicago</span><span class="event-level">Médio</span></li></ul>
     </section>
   </aside>
-  <footer id="rodape">
-    <div id="legenda-grande" class="vazia" aria-live="polite">—</div>
-    <canvas id="cv-linha-tempo" aria-label="Linha do tempo dos estados nos últimos 2 minutos" role="img"></canvas>
-    <canvas id="cv-espectro" aria-hidden="true"></canvas>
+
+  <div id="demo-badge">MODO DE DEMONSTRAÇÃO — DADOS FICTÍCIOS</div>
+  <footer id="trading-footer">
+    <div class="state-line" role="status" aria-live="polite"><span class="state-chip" data-state="listening">Ouvindo</span><span class="state-chip" data-state="thinking">Analisando</span><span class="state-chip" data-state="speaking">Processando</span><span class="state-chip active" data-state="idle">Pronto</span></div>
+    <div id="voice-caption" aria-live="polite">Fale com o Jarvis para iniciar uma análise.</div>
   </footer>
+
+  <div id="runtime-hud" aria-hidden="true">
+    <section id="painel-conversa"><ul id="lista-conversa"></ul></section>
+    <canvas id="cv-entrada"></canvas><canvas id="cv-nivel-hist"></canvas><canvas id="cv-latencia"></canvas><canvas id="cv-linha-tempo"></canvas><canvas id="cv-espectro"></canvas><canvas id="cv-min-tempo"></canvas>
+    <span id="entrada-estado"></span><span id="entrada-pico"></span><span id="lat-qtd"></span><span id="lat-valor"></span><span id="lat-min"></span><span id="lat-med"></span><span id="lat-max"></span>
+    <div id="grade-sessao"><span id="ses-ligado"></span><span id="ses-desde"></span><span id="ses-hora"></span><span id="ses-data"></span><span id="ses-falas"></span><span id="ses-acoes"></span></div>
+    <ul id="lista-camadas"><li data-camada="ouvido"><span class="ponto"></span><span class="nome"></span><span class="sub"></span></li><li data-camada="cerebro"><span class="ponto"></span><span class="nome"></span><span class="sub"></span></li><li data-camada="acao"><span class="ponto"></span><span class="nome"></span><span class="sub"></span></li><li data-camada="voz"><span class="ponto"></span><span class="nome"></span><span class="sub"></span></li></ul>
+    <section id="painel-ferramentas"><span id="ferr-qtd"></span><ul id="lista-ferramentas"></ul></section><section id="painel-tempo"><div id="barra-estados"></div><ul id="legenda-estados"></ul></section><section id="painel-atividade"><ul id="lista-atividade"></ul></section>
+    <span id="legenda-grande"></span><span id="min-status"></span><span id="min-voz"></span><span id="min-modelo"></span><span id="min-latencia"></span><span id="min-modo"></span><span id="min-sessao"></span><span id="min-acoes"></span><span id="linha-min"><span class="rotulo"></span><span class="txt"></span></span><span id="simples-status"></span><span id="simples-legenda"><span class="quem"></span><span class="txt"></span></span>
+  </div>
 </div>
 
 <!-- HUD mínimo (hud: "minimo") -->
