@@ -669,6 +669,8 @@
   .quote-grid span { display: block; color: #76a5c8; font-size: 9px; text-transform: uppercase; }
   .quote-grid strong { color: #d8efff; font: 12px var(--f-dados); }
   .quote-chart { width: 100%; height: 72px; margin-top: 8px; overflow: visible; }
+  .quote-chart path:last-child { stroke-dasharray: 7 5; animation: chart-flow 7s linear infinite; }
+  @keyframes chart-flow { to { stroke-dashoffset: -120; } }
   .trade-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(53, 131, 191, .24); color: #93b9d5; font-size: 12px; }
   .trade-row strong { color: #e2f5ff; font: 12px var(--f-dados); }
   .trade-row .long { color: #31f2a5; }
@@ -1272,13 +1274,18 @@
       primaria: "#2BA79B", escura: "#1E7F7A", clara: "#9FE3DA", destaque: "#F0EEE9", erro: "#FF6B6B",
       ouvindo: "#5FC8BE", pensando: "#9FE3DA", falando: "#F0EEE9",
     },
+    trading: {
+      fundo: "#020817", superficie: "#07152B", linha: "#123B67", texto: "#E9F7FF", texto2: "#8BB6D9",
+      primaria: "#23C8FF", escura: "#1265D8", destaque: "#34F4A7", erro: "#FF4D72",
+      ouvindo: "#23C8FF", pensando: "#FFC52E", falando: "#ED5CFF",
+    },
   };
 
   // Cor de cada estado por paleta (indicadores do HUD).
   function corEstado(nomePaleta, est) {
     const p = PALETAS[nomePaleta] || PALETAS.petroleo;
     if (est === "offline") return p.erro;
-    if (nomePaleta === "aurora" || nomePaleta === "nuvem") {
+    if (nomePaleta === "aurora" || nomePaleta === "nuvem" || nomePaleta === "trading") {
       return { listening: p.ouvindo, thinking: p.pensando, speaking: p.falando }[est] || p.texto2;
     }
     if (nomePaleta === "aura") {
@@ -1752,7 +1759,17 @@
   }
 
   // Textos que dependem do relogio: no maximo 4x por segundo.
+  function atualizarRelogioTrading() {
+    const clock = $("market-clock");
+    const date = $("market-date");
+    if (!clock || !date) return;
+    const agora = new Date();
+    clock.textContent = pad2(agora.getHours()) + ":" + pad2(agora.getMinutes()) + ":" + pad2(agora.getSeconds());
+    date.textContent = DIAS[agora.getDay()] + ", " + pad2(agora.getDate()) + " " + MESES[agora.getMonth()] + " " + agora.getFullYear() + " · New York";
+  }
+
   function atualizarTextosPeriodicos(agora) {
+    atualizarRelogioTrading();
     const ligado = duracao(agora - sessao.inicioMs);
     const modo = defAtual ? modoHud(defAtual) : "false";
     if (modo === "minimo") {
@@ -3365,6 +3382,12 @@
   $("cfg-abrir-config").addEventListener("click", () => { abrirLinkSobre("pasta_config"); });
   $("cfg-abrir-logs").addEventListener("click", () => { abrirLinkSobre("pasta_logs"); });
   el.btnConfig.addEventListener("click", () => { abrirConfiguracao("geral"); });
+  for (const item of document.querySelectorAll("#nav-lateral .nav-item")) {
+    item.addEventListener("click", () => {
+      for (const outro of document.querySelectorAll("#nav-lateral .nav-item")) outro.classList.remove("active");
+      item.classList.add("active");
+    });
+  }
 
   // Botao de mudo: um clique silencia o microfone do Jarvis, outro clique volta a ouvir.
   function mostrarMudo(ligado) {
@@ -3458,6 +3481,15 @@
       el.entradaEstado.textContent = novo === "listening" ? "ouvindo" : "—";
       atualizarCorEstado();
       atualizarCamadas(performance.now());
+      const chips = document.querySelectorAll(".state-chip");
+      const mudo = el.btnMudo.getAttribute("aria-pressed") === "true";
+      const estadoHud = novo === "listening" && mudo ? "idle" : novo;
+      for (const chip of chips) chip.classList.toggle("active", chip.dataset.state === estadoHud);
+      const legenda = $("voice-caption");
+      if (legenda) {
+        const textos = { idle: "Fale com o Jarvis para iniciar uma análise.", listening: "Ouvindo sua voz…", thinking: "Analisando sua solicitação…", speaking: "Processando resposta…", offline: "Assistente sem conexão." };
+        legenda.textContent = textos[estadoHud] || textos.offline;
+      }
     },
     setLevel(valor) {
       const v = Number(valor);
